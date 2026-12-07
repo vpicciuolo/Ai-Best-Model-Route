@@ -29,6 +29,14 @@
   <a href="https://github.com/vpicciuolo/Ai-Best-Model-Route/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/vpicciuolo/Ai-Best-Model-Route?style=flat-square"></a>
 </p>
 
+## Build and security update · 7 December 2026
+
+The router, Bifrost host and plugin now build with **Go 1.27.4** and **`klauspost/compress` v1.20.5**. Rebuild existing deployments or pull the [updated container](#container-build) to pick up these fixes.
+
+The [December scan](https://github.com/vpicciuolo/Ai-Best-Model-Route/actions/runs/47843957542/job/146714648132) found no calls to known vulnerable functions. One advisory, **GO-2026-6911**, still applies to the imported `mcp-go` package.
+
+[Review the changes](https://github.com/vpicciuolo/Ai-Best-Model-Route/pull/1) · [Nix and macOS checks](https://github.com/vpicciuolo/Ai-Best-Model-Route/actions/runs/47843957542) · [Verify a local build](docs/verification.md)
+
 ## Try the router without credentials
 
 Use Go 1.27.4 or a newer compatible patch. The gateway tests use local test servers. No provider key or change to your Codex settings is required.
@@ -586,21 +594,17 @@ See **[Security model →](docs/security.md)**.
 
 ---
 
+<a id="container-build"></a>
+
 ## 🐳 Docker / GHCR
 
-Validated container images are automatically published to GitHub Container Registry.
+To reproduce the [7 December build](https://github.com/vpicciuolo/Ai-Best-Model-Route/actions/runs/47843957339), pull its commit-specific image from GitHub Container Registry.
 
-```text
-ghcr.io/vpicciuolo/ai-best-model-route:main
+```sh
+docker pull ghcr.io/vpicciuolo/ai-best-model-route:sha-9ca076807439eeb977d692276e2df57b83cb0406
 ```
 
-Each validated main build also receives an immutable SHA tag:
-
-```text
-ghcr.io/vpicciuolo/ai-best-model-route:sha-<commit>
-```
-
-The publish workflow runs the full validation suite before publishing the image.
+To follow the latest validated build, use the moving tag `ghcr.io/vpicciuolo/ai-best-model-route:main`. The publish workflow runs validation before pushing either tag.
 
 ---
 
