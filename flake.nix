@@ -44,7 +44,7 @@
             pname = "ai-best-model-route";
             inherit version;
             src = self;
-            vendorHash = "sha256-4louYB9FqGkC/FyN6LY/1TtcvGxaZMucvm19lNDRAZI=";
+            vendorHash = "sha256-nUGnl2eO7URlqNsBF4H/qjTG/ZVgCBGI+tatvNkXsaA=";
             nativeBuildInputs = [ pkgs.pkg-config ];
             buildInputs = [ pkgs.sqlite ];
             go = pkgs.go_1_27;
@@ -84,7 +84,7 @@
             common
             // {
               pname = "ai-best-model-route-plugin";
-              vendorHash = "sha256-t4CxfKmrKw7pUXX6wEjT3cDTyjMze6UsLr0jrQKaSfY=";
+              vendorHash = "sha256-zy6i8i/Vm6uv6xFxgY52wpejgesCtS20IXKllNgO7aY=";
               doCheck = false;
               postPatch = ''
                 cp -R ${bifrost}/core bifrost-core
@@ -110,10 +110,14 @@
             inherit version;
             src = bifrost;
             modRoot = "transports";
-            vendorHash = "sha256-rcqc3JCHdXkLdev1qEYPJAPs+I2iBImlT7TY3x4f9EM=";
+            vendorHash = "sha256-dMdk8Mtrw4mV7ewPta00ye3pwoh0+4U5cqk2LEwqK/U=";
             subPackages = [ "bifrost-http" ];
             tags = [ "sqlite_static" ];
             postPatch = ''
+              # The Go host and plugin must link identical shared packages.
+              substituteInPlace transports/go.mod \
+                --replace-fail 'github.com/klauspost/compress v1.20.0' 'github.com/klauspost/compress v1.20.5'
+              grep '^github.com/klauspost/compress v1\.20\.5' ${./go.sum} >> transports/go.sum
               cp -R ${bifrostUI} transports/bifrost-http/ui
             '';
             nativeBuildInputs = [ pkgs.pkg-config ];
