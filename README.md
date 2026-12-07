@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://github.com/vpicciuolo/Ai-Best-Model-Route/blob/main/LICENSE"><img alt="Apache 2.0 License" src="https://img.shields.io/github/license/vpicciuolo/Ai-Best-Model-Route?style=flat-square"></a>
-  <a href="https://go.dev"><img alt="Go 1.27+" src="https://img.shields.io/badge/Go-1.27+-00ADD8?style=flat-square&logo=go&logoColor=white"></a>
+  <a href="https://go.dev"><img alt="Go 1.27.4+" src="https://img.shields.io/badge/Go-1.27.4+-00ADD8?style=flat-square&logo=go&logoColor=white"></a>
   <a href="https://www.getbifrost.ai"><img alt="Bifrost AI Gateway Execution Plane" src="https://img.shields.io/badge/Bifrost-Execution%20Plane-5B5BD6?style=flat-square"></a>
   <a href="https://developers.openai.com/codex/"><img alt="OpenAI Codex Ready" src="https://img.shields.io/badge/OpenAI%20Codex-Ready-000000?style=flat-square&logo=openai&logoColor=white"></a>
   <a href="https://www.docker.com"><img alt="Docker Ready" src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white"></a>
@@ -29,20 +29,18 @@
   <a href="https://github.com/vpicciuolo/Ai-Best-Model-Route/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/vpicciuolo/Ai-Best-Model-Route?style=flat-square"></a>
 </p>
 
-<p align="center">
-  <strong>AI Model Router</strong> ·
-  <strong>LLM Router</strong> ·
-  <strong>AI Gateway</strong> ·
-  <strong>Automatic Model Selection</strong> ·
-  <strong>Multi-LLM Routing</strong> ·
-  <strong>OpenAI-Compatible API</strong> ·
-  <strong>NVIDIA NIM</strong> ·
-  <strong>Codex Router</strong> ·
-  <strong>Cost-Aware Routing</strong> ·
-  <strong>Latency-Aware Routing</strong> ·
-  <strong>Privacy-Aware Routing</strong> ·
-  <strong>Self-Hosted</strong>
-</p>
+## Try the router without credentials
+
+Use Go 1.27.4 or a newer compatible patch. The gateway tests use local test servers. No provider key or change to your Codex settings is required.
+
+~~~sh
+git clone https://github.com/vpicciuolo/Ai-Best-Model-Route.git
+cd Ai-Best-Model-Route
+go test ./internal/autoroute ./internal/gateway
+~~~
+
+For a deployment, follow the [provider setup guide](docs/complete-setup.md). To review a change, run the [security and build checks](docs/verification.md).
+
 
 <p align="center">
   <a href="#-30-second-quickstart"><strong>Quickstart</strong></a> ·
